@@ -1,0 +1,7 @@
+/* Hero-specific styles (kept minimal; Tailwind handles most) */
+
+/* If you later add /hero.png to /public, this will ensure it looks good */
+.hero-img {
+  object-fit: cover;
+}
+

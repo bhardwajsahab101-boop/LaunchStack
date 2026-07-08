@@ -1,0 +1,32 @@
+[
+  {
+    "id": "96ce90f9-b4b3-45da-9649-b01ad40eb68c",
+    "name": "Khushi",
+    "email": "bhardwajsahab101@gmail.com",
+    "mobile": "9466578141",
+    "projectType": "Dashboard System",
+    "message": "A want a Dashboard System for my site",
+    "submittedAt": "2026-05-29T14:22:09.336Z",
+    "status": "rejected"
+  },
+  {
+    "id": "b267f185-1175-43f0-afe8-32bc02f357a5",
+    "name": "Ruder",
+    "email": "sdfgh@gmail.com",
+    "mobile": "8950817515",
+    "projectType": "Internal Business Tool",
+    "message": "hehidkmbdjjdskdshjs",
+    "status": "pending",
+    "submittedAt": "2026-06-24T11:30:24.402Z"
+  },
+  {
+    "id": "b212e464-3be0-42fa-ad5b-beaba19fb9df",
+    "name": "Aman",
+    "email": "Aman@dfgh",
+    "mobile": "89508175",
+    "projectType": "SaaS Application",
+    "message": "new test",
+    "status": "accepted",
+    "submittedAt": "2026-06-24T12:05:32.936Z"
+  }
+]
