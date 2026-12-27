@@ -1,70 +1,68 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Cta() {
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 sm:px-8 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
-        className="relative overflow-hidden rounded-3xl border border-white/[0.06] bg-[#0A071E]/40 backdrop-blur-md px-6 py-16 sm:px-12 sm:py-20 text-center shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
-      >
-        {/* Soft radial glow in background */}
+    <section id="contact" className="mx-auto max-w-7xl px-6 sm:px-8 py-20">
+      <div className="rounded-2xl border border-[#C9A24D]/30 bg-[#111114] px-6 py-14 sm:px-12 sm:py-18 text-center relative overflow-hidden">
         <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-violet-500/10 opacity-70"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-indigo-500/10 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-violet-400/10 blur-3xl"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(201,162,77,0.12),transparent_60%)]"
         />
 
         <div className="relative z-10 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold text-indigo-300 mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Launch Your Next Product</span>
-          </div>
+          <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A24D] mb-4">
+            Start a Conversation
+          </p>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight max-w-xl">
-            Have an idea? Let’s engineer it.
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F5F2EB] mb-5 leading-tight max-w-2xl"
+            style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+          >
+            Ready to build reliable software or launch high-velocity UGC ads?
           </h2>
 
-          <p className="max-w-xl text-sm sm:text-base leading-relaxed text-slate-400 mb-8">
-            From architecture planning to production deployment, we deliver high-performance codebases and premium interfaces for fast-growing companies.
+          <p className="max-w-xl text-sm sm:text-base leading-relaxed text-[#9C968B] mb-8">
+            Evaluate DentalOS for your clinic, schedule a SchoolOS campus walkthrough, order a $200 UGC Starter Pack, or scope a custom engineering build.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
+          <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto justify-center">
             <Link
-              href="/booking"
-              className="btn-premium rounded-xl px-6 py-3.5 text-sm font-semibold inline-flex items-center justify-center gap-2 group"
+              href="/contact"
+              className="btn-gold rounded-xl px-7 py-3.5 text-sm inline-flex items-center justify-center gap-2 group"
             >
-              <span>Book a Consultation</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              <span>Start a Project</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
 
             <Link
-              href="#products"
-              className="btn-secondary-premium rounded-xl px-6 py-3.5 text-sm font-semibold inline-flex items-center justify-center"
+              href="/ugc-ads"
+              className="btn-outline-gold rounded-xl px-6 py-3.5 text-sm inline-flex items-center justify-center"
             >
-              Explore Products
+              <span>UGC Ads ($200 Pack)</span>
+            </Link>
+
+            <Link
+              href="/booking"
+              className="btn-outline-gold rounded-xl px-6 py-3.5 text-sm inline-flex items-center justify-center"
+            >
+              <span>Book Strategy Call</span>
             </Link>
           </div>
 
-          <p className="mt-6 text-slate-500 text-xs font-mono">
-            Direct access to senior tech lead · No sales fluff
+          <p className="mt-8 text-[#9C968B] text-xs font-mono">
+            Direct email &bull;{" "}
+            <a
+              href="mailto:official.launchstack@gmail.com"
+              className="text-[#F5F2EB] hover:text-[#C9A24D] transition-colors"
+            >
+              official.launchstack@gmail.com
+            </a>
           </p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
-

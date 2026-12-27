@@ -33,6 +33,11 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local fallback customer data & temporary tooling artifacts
+/data/*.json
+/supabase/.temp/
+/.next-test-dev/
+
 # vercel
 .vercel
 

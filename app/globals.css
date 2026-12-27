@@ -1,135 +1,168 @@
 @import "tailwindcss";
 
-/* Premium App Theme (Arc/Linear inspired dark mode) */
+/* LaunchStack Atelier Design System — Matte Obsidian & Classic Gold */
 :root {
-  /* Backgrounds */
-  --background: #030014;
-  --background-secondary: #080716;
+  --background: #09090b;
+  --background-carbon: #111114;
+  --background-elevated: #18181c;
 
-  /* Accents */
-  --accent: #6366f1; /* Indigo 500 */
-  --accent-hover: #4f46e5; /* Indigo 600 */
-  --accent-glow: rgba(99, 102, 241, 0.15);
+  --gold: #c9a24d;
+  --gold-champagne: #e5c883;
+  --gold-muted: rgba(201, 162, 77, 0.22);
+  --gold-subtle: rgba(201, 162, 77, 0.08);
 
-  /* Text */
-  --foreground: #f8fafc; /* Slate 50 */
-  --foreground-secondary: #94a3b8; /* Slate 400 */
+  --foreground: #f5f2eb;
+  --foreground-secondary: #9c968b;
 
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.05);
+  --border: rgba(245, 242, 235, 0.09);
+  --border-gold: rgba(201, 162, 77, 0.24);
 }
 
-/* Sync CSS variables with Tailwind v4 */
 @theme inline {
   --color-background: var(--background);
-  --color-background-secondary: var(--background-secondary);
+  --color-carbon: var(--background-carbon);
+  --color-elevated: var(--background-elevated);
+  --color-gold: var(--gold);
+  --color-champagne: var(--gold-champagne);
   --color-foreground: var(--foreground);
   --color-foreground-secondary: var(--foreground-secondary);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-glow: var(--accent-glow);
-  --color-border-card: var(--border-card);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  
-  /* Add custom animation timings */
-  --animate-pulse-slow: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
+  --font-display: var(--font-cormorant);
 }
 
-@keyframes pulse-slow {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.1); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-}
-
-html, body {
+html,
+body {
   overflow-x: hidden;
   max-width: 100%;
-}
-
-body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
   scroll-behavior: smooth;
 }
 
-/* Premium Styling Helpers */
-.glass {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-card);
+body {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
-.glass-hover:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 40px rgba(99, 102, 241, 0.05);
+/* Accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 70%, #6366f1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:target {
+  scroll-margin-top: 96px;
 }
 
-.text-gradient-purple {
-  background: linear-gradient(135deg, #c084fc 0%, #6366f1 50%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Subtle Grid Background overlay */
-.grid-bg {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-.glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.15;
-  mix-blend-mode: plus-lighter;
-  pointer-events: none;
-}
-
-/* Primary buttons with animated glow borders */
-.btn-premium {
-  position: relative;
-  background: var(--accent);
-  color: #fff;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
-}
-
-.btn-premium:hover {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
-}
-
-.btn-secondary-premium {
-  background: rgba(255, 255, 255, 0.03);
+/* Architectural surfaces */
+.surface-card {
+  background: var(--background-carbon);
   border: 1px solid var(--border);
-  color: var(--foreground);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
 }
 
-.btn-secondary-premium:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.2);
+.surface-card-hover:hover {
+  background: var(--background-elevated);
+  border-color: var(--border-gold);
+}
+
+/* Subtle architectural hairline grid */
+.atelier-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 235, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 235, 0.025) 1px, transparent 1px);
+}
+
+/* Restrained metallic gold typography accent */
+.text-gold-sheen {
+  background: linear-gradient(125deg, #f5f2eb 15%, #e5c883 55%, #c9a24d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Primary & Secondary CTAs */
+.btn-gold {
+  background: linear-gradient(135deg, #e5c883 0%, #c9a24d 100%);
+  color: #09090b;
+  font-weight: 600;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(201, 162, 77, 0.16);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(201, 162, 77, 0.24);
+}
+
+.btn-outline-gold {
+  background: rgba(17, 17, 20, 0.7);
+  border: 1px solid rgba(201, 162, 77, 0.32);
+  color: #f5f2eb;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline-gold:hover {
+  background: #18181c;
+  border-color: #c9a24d;
   transform: translateY(-1px);
 }
 
+/* CSS 3D perspective stage for product mockups */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.device-tilt-right {
+  transform: rotateY(-6deg) rotateX(2deg);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.device-tilt-right:hover {
+  transform: rotateY(-1deg) rotateX(0deg);
+}
+
+.device-tilt-left {
+  transform: rotateY(6deg) rotateX(2deg);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.device-tilt-left:hover {
+  transform: rotateY(1deg) rotateX(0deg);
+}
+
+/* Vertical 9:16 Video Frame */
+.video-frame-vertical {
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(201, 162, 77, 0.22);
+  background: #09090b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .device-tilt-right,
+  .device-tilt-left {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

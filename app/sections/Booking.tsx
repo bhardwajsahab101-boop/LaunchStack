@@ -1,10 +1,19 @@
 "use client";
 
+import React, { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Navbar from "../components/navbar/navbar";
 import Footer from "../components/Footer/footer";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Check, ArrowRight, ShieldCheck, Mail, Phone, Calendar } from "lucide-react";
+import {
+  Check,
+  ArrowRight,
+  ShieldCheck,
+  Mail,
+  Clock,
+  Calendar,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 
 const projectTypes = [
   "Startup MVP",
@@ -13,243 +22,326 @@ const projectTypes = [
   "Dashboard System",
   "API System / Integrations",
   "Mobile App Development",
-  "Cafe OS (Beta Access)",
-  "School OS Enquiry",
-  "Dental OS Enquiry",
+  "DentalOS Enquiry",
+  "SchoolOS Enquiry",
+  "UGC Video Ads (US E-Commerce)",
   "Other Product Concept",
 ];
 
-export default function Booking() {
+function getInitialProjectType(projectParam: string | null): string {
+  if (projectParam === "school-os") return "SchoolOS Enquiry";
+  if (projectParam === "dental-os") return "DentalOS Enquiry";
+  if (projectParam === "lumeflow" || projectParam === "creative" || projectParam === "ugc-ads") {
+    return "UGC Video Ads (US E-Commerce)";
+  }
+  return projectTypes[0];
+}
+
+function BookingInner() {
+  const searchParams = useSearchParams();
+  const initialProjectType = getInitialProjectType(searchParams.get("project"));
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
-  const [projectType, setProjectType] = useState(projectTypes[0]);
+  const [projectType, setProjectType] = useState(initialProjectType);
   const [message, setMessage] = useState("");
+  const [websiteHp, setWebsiteHp] = useState("");
+
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [serverError, setServerError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const project = params.get("project");
-      if (project === "cafe-os") {
-        setProjectType("Cafe OS (Beta Access)");
-        setMessage("I would like to request beta access and join the waitlist for Cafe OS.");
-      } else if (project === "school-os") {
-        setProjectType("School OS Enquiry");
-      } else if (project === "dental-os") {
-        setProjectType("Dental OS Enquiry");
-      }
+  const validateClient = () => {
+    const errs: Record<string, string> = {};
+    if (name.trim().length < 2) errs.name = "Please enter your full name (min 2 characters).";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      errs.email = "Please enter a valid email address.";
     }
-  }, []);
+    const digits = mobile.replace(/[^\d]/g, "");
+    if (digits.length < 7 || digits.length > 15) {
+      errs.mobile = "Please enter a valid phone or WhatsApp number.";
+    }
+    if (message.trim().length < 10) {
+      errs.message = "Please provide a brief project summary (min 10 characters).";
+    }
+    setErrors(errs);
+    return Object.keys(errs).length === 0;
+  };
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
+    setServerError(null);
+    if (!validateClient()) return;
 
-    const payload = { name, email, mobile, projectType, message };
+    setSubmitting(true);
 
     try {
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          mobile: mobile.trim(),
+          projectType,
+          message: message.trim(),
+          website_hp: websiteHp,
+        }),
       });
 
-      if (!res.ok) throw new Error("Failed to submit");
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        details?: Record<string, string>;
+      };
+
+      if (!res.ok || !data.ok) {
+        if (data.details) setErrors(data.details);
+        throw new Error(data.error || "Unable to save your booking request. Please try again.");
+      }
+
       setSubmitted(true);
-    } catch {
-      // Fallback
-      await new Promise((r) => setTimeout(r, 600));
-      setSubmitted(true);
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : "Failed to submit consultation request.");
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="min-h-screen bg-[#030014] text-white flex flex-col">
-      <Navbar />
-
-      <main className="flex-1 flex items-center py-16 sm:py-24 grid-bg relative">
-        {/* Background glows */}
-        <div className="glow-orb top-20 left-[15%] w-[400px] h-[400px] bg-indigo-500/5 animate-pulse-slow" />
-        <div className="glow-orb bottom-20 right-[15%] w-[400px] h-[400px] bg-violet-500/5 animate-pulse-slow" />
-
-        <div className="mx-auto max-w-5xl px-6 sm:px-8 w-full relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
-            className="glass rounded-3xl overflow-hidden shadow-[0_12px_50px_rgba(0,0,0,0.6)] border border-white/[0.04]"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* LEFT: Trust Pane */}
-              <div className="lg:col-span-5 bg-gradient-to-b from-white/[0.01] to-indigo-500/[0.01] p-8 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between text-left">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold text-indigo-300 mb-6">
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Free Consultation</span>
-                  </div>
-
-                  <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-                    Let's engineer your next release.
-                  </h1>
-
-                  <p className="text-sm leading-relaxed text-slate-400 mb-8">
-                    Discuss your project parameters directly with our senior technology lead. No sales pitch, no pushy follow-ups—just raw architectural brainstorming.
-                  </p>
-
-                  {/* Bullet checklist */}
-                  <ul className="space-y-4">
-                    {[
-                      "Milestone budget breakdown structure",
-                      "TypeScript & Next.js recommendations",
-                      "Database schema and hosting strategies",
-                      "RAD / Agile delivery roadmap timelines",
-                    ].map((t) => (
-                      <li key={t} className="flex items-start gap-3 text-xs sm:text-sm text-slate-300">
-                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
-                          <Check className="h-3 w-3" />
-                        </span>
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Footer Details */}
-                <div className="mt-12 pt-6 border-t border-white/5 space-y-2 text-xs text-slate-500 font-mono">
-                  <div className="flex items-center gap-2">
-                    <Mail className="w-3.5 h-3.5 text-slate-500" />
-                    <span>hello@launchstack.com</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-slate-500" />
-                    <span>Usually replies within 24 hours</span>
-                  </div>
-                </div>
+    <div className="mx-auto max-w-5xl px-6 sm:px-8 w-full relative z-10">
+      <div className="rounded-2xl overflow-hidden border border-[#C9A24D]/25 bg-[#111114] shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Trust Column */}
+          <div className="lg:col-span-5 bg-[#0D0D10] p-8 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between text-left">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A24D]/30 bg-[#18181C] px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E5C883] mb-6">
+                <Calendar className="w-3.5 h-3.5 text-[#C9A24D]" />
+                <span>Engineering Consultation</span>
               </div>
 
-              {/* RIGHT: Contact Lead Form */}
-              <div className="lg:col-span-7 p-8 sm:p-10 text-left">
-                {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="h-full flex flex-col justify-center items-center text-center py-12"
-                  >
-                    <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 animate-bounce">
-                      <ShieldCheck className="w-8 h-8" />
-                    </div>
-                    <h2 className="text-2xl font-bold text-white mb-2">Consultation Booked!</h2>
-                    <p className="text-sm text-slate-400 max-w-sm">
-                      Thank you, {name}. Our senior architect will review your message and email you options to schedule a call within 24 hours.
-                    </p>
-                  </motion.div>
-                ) : (
-                  <>
-                    <h2 className="text-xl sm:text-2xl font-bold text-white mb-1.5">
-                      Tell us what you're building.
-                    </h2>
-                    <p className="text-xs text-slate-500 mb-6">
-                      Fill out the form below to outline your product concept.
-                    </p>
+              <h1
+                className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F2EB] mb-4 leading-tight"
+                style={{ fontFamily: "var(--font-display), Georgia, serif" }}
+              >
+                Scope Your Next Software Release
+              </h1>
 
-                    <form onSubmit={onSubmit} className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1.5 font-mono">YOUR NAME</label>
-                          <input
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            required
-                            type="text"
-                            className="w-full bg-white/[0.01] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all"
-                            placeholder="e.g. Rahul Verma"
-                          />
-                        </div>
+              <p className="text-sm leading-relaxed text-[#9C968B] mb-8">
+                Discuss your architecture, product scope, and timeline directly with our engineering lead. Practical technical guidance without sales pressure.
+              </p>
 
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1.5 font-mono">EMAIL ADDRESS</label>
-                          <input
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            required
-                            type="email"
-                            className="w-full bg-white/[0.01] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all"
-                            placeholder="e.g. name@company.com"
-                          />
-                        </div>
-                      </div>
+              <ul className="space-y-3.5">
+                {[
+                  "Milestone-based scope & delivery breakdown",
+                  "Next.js, TypeScript & API architecture review",
+                  "PostgreSQL / Supabase & MongoDB schema planning",
+                  "Realistic engineering timelines and ownership terms",
+                ].map((t) => (
+                  <li key={t} className="flex items-start gap-3 text-xs sm:text-sm text-[#F5F2EB]/90">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#18181C] border border-[#C9A24D]/30 text-[#C9A24D]">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1.5 font-mono">MOBILE PHONE</label>
-                          <input
-                            value={mobile}
-                            onChange={(e) => setMobile(e.target.value)}
-                            required
-                            type="tel"
-                            className="w-full bg-white/[0.01] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all"
-                            placeholder="e.g. +91 98765 43210"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1.5 font-mono">PROJECT DURATION</label>
-                          <select
-                            value={projectType}
-                            onChange={(e) => setProjectType(e.target.value)}
-                            required
-                            className="w-full bg-[#030014] border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500 transition-all"
-                          >
-                            {projectTypes.map((t) => (
-                              <option key={t} value={t} className="bg-[#030014]">
-                                {t}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-slate-400 mb-1.5 font-mono">SHORT BRIEF</label>
-                        <textarea
-                          value={message}
-                          onChange={(e) => setMessage(e.target.value)}
-                          required
-                          rows={4}
-                          className="w-full bg-white/[0.01] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all resize-none"
-                          placeholder="Summarize the core features, budget restrictions, and desired launch deadline..."
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="w-full btn-premium rounded-xl py-3.5 text-sm font-semibold inline-flex items-center justify-center gap-2 group transition-all disabled:opacity-60 disabled:pointer-events-none"
-                      >
-                        {submitting ? (
-                          <span>Sending Request...</span>
-                        ) : (
-                          <>
-                            <span>Request Free Consultation</span>
-                            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                          </>
-                        )}
-                      </button>
-                    </form>
-                  </>
-                )}
+            <div className="mt-10 pt-6 border-t border-white/10 space-y-2 text-xs text-[#9C968B] font-mono">
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#C9A24D] shrink-0" />
+                <a href="mailto:official.launchstack@gmail.com" className="hover:text-[#F5F2EB] break-all">
+                  official.launchstack@gmail.com
+                </a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-[#C9A24D] shrink-0" />
+                <span>Replies within 24 business hours</span>
               </div>
             </div>
-          </motion.div>
-        </div>
-      </main>
+          </div>
 
-      <Footer />
+          {/* Right Form Column */}
+          <div className="lg:col-span-7 p-8 sm:p-10 text-left">
+            {submitted ? (
+              <div className="h-full flex flex-col justify-center items-center text-center py-10 space-y-4">
+                <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <ShieldCheck className="w-7 h-7" />
+                </div>
+                <h2 className="text-2xl font-semibold text-[#F5F2EB]">Consultation Request Saved</h2>
+                <p className="text-sm text-[#9C968B] max-w-sm leading-relaxed">
+                  Thank you, <strong className="text-[#F5F2EB]">{name}</strong>. Our engineering lead will review your brief and follow up within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setMessage("");
+                  }}
+                  className="btn-outline-gold px-5 py-2.5 rounded-xl text-xs"
+                >
+                  Submit Another Request
+                </button>
+              </div>
+            ) : (
+              <>
+                <h2 className="text-xl sm:text-2xl font-semibold text-[#F5F2EB] mb-1.5">
+                  Tell us what you&apos;re building.
+                </h2>
+                <p className="text-xs text-[#9C968B] mb-6">
+                  Outline your project goals and preferred contact details below.
+                </p>
+
+                {serverError && (
+                  <div
+                    role="alert"
+                    className="mb-5 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-xs text-rose-200 flex items-start gap-2.5"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                    <span>{serverError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={onSubmit} className="space-y-4" noValidate>
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="booking-website-hp">Leave blank</label>
+                    <input
+                      id="booking-website-hp"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={websiteHp}
+                      onChange={(e) => setWebsiteHp(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="booking-name" className="block text-xs font-mono uppercase text-[#9C968B] mb-1.5">
+                        Your Name *
+                      </label>
+                      <input
+                        id="booking-name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                        type="text"
+                        className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-3 text-sm text-[#F5F2EB] placeholder:text-[#9C968B]/50 focus:outline-none focus:border-[#C9A24D]"
+                        placeholder="e.g. Rahul Verma"
+                      />
+                      {errors.name && <p className="text-[11px] text-rose-400 mt-1">{errors.name}</p>}
+                    </div>
+
+                    <div>
+                      <label htmlFor="booking-email" className="block text-xs font-mono uppercase text-[#9C968B] mb-1.5">
+                        Email Address *
+                      </label>
+                      <input
+                        id="booking-email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        type="email"
+                        className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-3 text-sm text-[#F5F2EB] placeholder:text-[#9C968B]/50 focus:outline-none focus:border-[#C9A24D]"
+                        placeholder="e.g. name@company.com"
+                      />
+                      {errors.email && <p className="text-[11px] text-rose-400 mt-1">{errors.email}</p>}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="booking-mobile" className="block text-xs font-mono uppercase text-[#9C968B] mb-1.5">
+                        Phone / WhatsApp *
+                      </label>
+                      <input
+                        id="booking-mobile"
+                        value={mobile}
+                        onChange={(e) => setMobile(e.target.value)}
+                        required
+                        type="tel"
+                        className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-3 text-sm text-[#F5F2EB] placeholder:text-[#9C968B]/50 focus:outline-none focus:border-[#C9A24D]"
+                        placeholder="e.g. +91 98765 43210"
+                      />
+                      {errors.mobile && <p className="text-[11px] text-rose-400 mt-1">{errors.mobile}</p>}
+                    </div>
+
+                    <div>
+                      <label htmlFor="booking-project-type" className="block text-xs font-mono uppercase text-[#9C968B] mb-1.5">
+                        Project Type *
+                      </label>
+                      <select
+                        id="booking-project-type"
+                        value={projectType}
+                        onChange={(e) => setProjectType(e.target.value)}
+                        required
+                        className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-3 text-sm text-[#F5F2EB] focus:outline-none focus:border-[#C9A24D]"
+                      >
+                        {projectTypes.map((t) => (
+                          <option key={t} value={t} className="bg-[#09090B]">
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="booking-message" className="block text-xs font-mono uppercase text-[#9C968B] mb-1.5">
+                      Project Brief *
+                    </label>
+                    <textarea
+                      id="booking-message"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      required
+                      rows={4}
+                      className="w-full bg-[#09090B] border border-white/10 rounded-xl px-4 py-3 text-sm text-[#F5F2EB] placeholder:text-[#9C968B]/50 focus:outline-none focus:border-[#C9A24D] resize-none"
+                      placeholder="Summarize the core features, target timeline, and technical constraints..."
+                    />
+                    {errors.message && <p className="text-[11px] text-rose-400 mt-1">{errors.message}</p>}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full btn-gold rounded-xl py-3.5 text-sm inline-flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Submitting Request...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Request Consultation</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
+export default function Booking() {
+  return (
+    <div className="min-h-screen bg-[#09090B] text-[#F5F2EB] flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex items-center py-16 sm:py-24 atelier-grid">
+        <Suspense fallback={<div className="mx-auto text-[#9C968B] text-sm">Loading booking form...</div>}>
+          <BookingInner />
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
+  );
+}

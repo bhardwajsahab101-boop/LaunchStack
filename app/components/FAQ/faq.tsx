@@ -2,101 +2,77 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
-type FAQItem = {
-  question: string;
-  answer: string;
-};
-
-const faqs: FAQItem[] = [
+const faqs = [
   {
-    question: "What is your typical project budget range?",
-    answer: "Our projects typically range from ₹1 Lakh to ₹10 Lakhs+ depending on the architectural complexity, integrations, and timeline requirements. We provide a fully scoped milestone budget estimate upfront with zero hidden margins.",
+    question: "What software products does LaunchStack currently offer?",
+    answer:
+      "LaunchStack builds and maintains two production vertical SaaS platforms: DentalOS (dental practice management with tooth-wise treatment charting, schedules, and itemized billing) and SchoolOS (school administration with student rosters, attendance roll-calls, fee ledgers, and a dedicated parent portal).",
   },
   {
-    question: "How fast can you build and launch a startup MVP?",
-    answer: "A production-grade startup MVP typically takes between 4 to 8 weeks to design, develop, test, and deploy. We structure development iteratively, showing you live client-staging updates every single week.",
+    question: "How does the $200 UGC Ads Starter Pack work?",
+    answer:
+      "Our dedicated /ugc-ads service produces AI-assisted, creator-style 9:16 video advertisements with human creative direction and quality review for US e-commerce brands. The $200 Starter Pack includes 5 video ads across 3 creative hooks, delivered in 48–72 hours with 1 revision round. No physical product shipping is required.",
   },
   {
-    question: "Who owns the source code and intellectual property?",
-    answer: "You do. 100% contractually. Upon milestone completion, all source code commits, database schemas, deployment keys, and design assets are fully transferred to your company's credentials. We maintain zero proprietary lock-ins.",
+    question: "How do I schedule a demo of DentalOS or SchoolOS?",
+    answer:
+      "Visit the DentalOS or SchoolOS product pages to submit a walkthrough request, or reach out through /contact or /booking. Our team reviews every submission and responds within 24 business hours.",
   },
   {
-    question: "Do you offer post-launch support and hosting maintenance?",
-    answer: "Yes. We provide comprehensive SLA maintenance plans. This includes 24/7 server monitoring, dependency updates, security patches, database optimizations, and a bucket of monthly hours for incremental feature changes.",
+    question: "Can LaunchStack engineer custom SaaS applications or internal tools?",
+    answer:
+      "Yes. Alongside our vertical SaaS products, we engineer custom fullstack web platforms, operational dashboards, and API integrations using Next.js, TypeScript, PostgreSQL/Supabase, and MongoDB.",
   },
   {
-    question: "Can you build integrations with our legacy systems or third-party APIs?",
-    answer: "Absolutely. We specialize in designing secure API gateways to connect legacy database nodes (SQL Server, Oracle), CRM software (Salesforce, Zoho), ERP platforms, and payment processors (Stripe, Razorpay) with Next.js/React frontiers.",
+    question: "Who owns the source code for custom engineering engagements?",
+    answer:
+      "Clients retain 100% ownership of custom-built repositories, database schemas, and deployment configurations upon milestone completion.",
+  },
+  {
+    question: "How are payments handled for UGC Ads and custom projects?",
+    answer:
+      "Once your brief is reviewed and scope is confirmed, invoices are issued cleanly via Wise or PayPal for international clients (with standard bank transfer options where applicable). We never charge your card automatically on the website.",
   },
 ];
 
 export default function FAQ() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
-  const toggleFAQ = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
-  };
-
   return (
-    <section id="faq" className="py-12 sm:py-16 relative bg-[#030014] border-t border-white/[0.04]">
-      {/* Background glowing blob */}
-      <div className="glow-orb top-[40%] left-[10%] w-[380px] h-[380px] bg-indigo-500/5 animate-pulse-slow" />
-
+    <section id="faq" className="py-20 sm:py-24 bg-[#09090B] border-t border-white/[0.08]">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-4 py-1.5 text-xs font-semibold text-indigo-300 mb-4"
-          >
-            <span>Common Questions</span>
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+        <div className="text-left mb-12">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A24D] mb-3">
+            Common Questions
+          </p>
+          <h2
+            className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F2EB]"
+            style={{ fontFamily: "var(--font-display), Georgia, serif" }}
           >
             Frequently Asked Questions
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mx-auto mt-4 max-w-xl text-base text-slate-400"
-          >
-            Clear answers about pricing, timelines, code ownership, and how we operate.
-          </motion.p>
+          </h2>
         </div>
 
-        {/* Accordions */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = expandedIndex === index;
-
             return (
               <div
-                key={index}
-                className="glass rounded-2xl border border-white/[0.04] overflow-hidden transition-all duration-300 hover:border-white/[0.08]"
+                key={faq.question}
+                className="rounded-2xl border border-white/[0.08] bg-[#111114] overflow-hidden"
               >
                 <button
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left text-white font-bold text-sm sm:text-base hover:bg-white/[0.01] transition-colors gap-4"
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setExpandedIndex(isOpen ? null : index)}
+                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left text-[#F5F2EB] font-medium text-sm sm:text-base gap-4 hover:bg-[#18181C]/60 transition-colors"
                 >
-                  <div className="flex items-center gap-3">
-                    <HelpCircle className="w-4 h-4 sm:w-5 sm:h-5 text-indigo-400 shrink-0" />
-                    <span>{faq.question}</span>
-                  </div>
+                  <span>{faq.question}</span>
                   <ChevronDown
-                    className={`w-4 h-4 sm:w-5 sm:h-5 text-slate-400 transition-transform duration-300 shrink-0 ${
-                      isOpen ? "rotate-180 text-indigo-400" : ""
+                    className={`w-4 h-4 text-[#C9A24D] transition-transform duration-200 shrink-0 ${
+                      isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
@@ -107,10 +83,10 @@ export default function FAQ() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" as const }}
+                      transition={{ duration: 0.22 }}
                     >
-                      <div className="p-5 sm:p-6 pt-0 sm:pt-0 border-t border-white/[0.02] text-xs sm:text-sm text-slate-400 leading-relaxed text-left bg-white/[0.005]">
-                        <p className="mt-4">{faq.answer}</p>
+                      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-1 border-t border-white/[0.06] text-xs sm:text-sm text-[#9C968B] leading-relaxed text-left">
+                        <p className="mt-3">{faq.answer}</p>
                       </div>
                     </motion.div>
                   )}

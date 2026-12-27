@@ -1,91 +1,138 @@
-import { NextResponse } from "next/server";
-import fs from "node:fs";
-import path from "node:path";
-import { connectToMongo } from "../../../lib/mongodb";
-import { SchoolTrialModel } from "../../../models/SchoolTrial";
+import { NextRequest, NextResponse } from 'next/server';
+import { connectToMongo } from '@/app/lib/mongodb';
+import { SchoolTrialModel } from '@/app/models/SchoolTrial';
+import { appendJsonRecordSafe, isLocalJsonFallbackAllowed } from '@/lib/jsonFallback';
+import {
+  checkFormRateLimit,
+  createPayloadHash,
+  getClientIp,
+} from '@/lib/rateLimit';
+import { validateSchoolTrialInput } from '@/lib/validation';
 
 type SchoolTrialSubmission = {
-    id: string;
-    name: string;
-    school: string;
-    mobile: string;
-    plan: string;
-    status: "pending" | "accepted" | "rejected";
-    submittedAt: string;
+  id: string;
+  name: string;
+  school: string;
+  mobile: string;
+  plan: string;
+  status: 'pending' | 'accepted' | 'rejected';
+  submittedAt: string;
 };
 
-const dataDir = path.join(process.cwd(), "data");
-const dataFile = path.join(dataDir, "school_trials.json");
+export async function POST(req: NextRequest) {
+  const contentType = req.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    return NextResponse.json(
+      { ok: false, error: 'Invalid content type. Expected application/json.' },
+      { status: 415 }
+    );
+  }
 
-async function ensureDataFile() {
-    if (!fs.existsSync(dataDir)) {
-        fs.mkdirSync(dataDir, { recursive: true });
+  let rawBody: unknown;
+  try {
+    rawBody = await req.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: 'Malformed JSON payload.' }, { status: 400 });
+  }
+
+  if (!rawBody || typeof rawBody !== 'object') {
+    return NextResponse.json({ ok: false, error: 'Request body must be a JSON object.' }, { status: 400 });
+  }
+
+  const validation = validateSchoolTrialInput(rawBody as Record<string, unknown>);
+  if (!validation.isValid || !validation.data) {
+    if (validation.errors.spam) {
+      return NextResponse.json({ ok: false, error: 'Submission rejected.' }, { status: 400 });
     }
-    if (!fs.existsSync(dataFile)) {
-        fs.writeFileSync(dataFile, JSON.stringify([]));
-    }
-}
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'Please correct the highlighted fields.',
+        details: validation.errors,
+      },
+      { status: 400 }
+    );
+  }
 
-async function persistToJsonFallback(submission: SchoolTrialSubmission) {
-    await ensureDataFile();
+  const data = validation.data;
+  const clientIp = getClientIp(req.headers);
+  const payloadHash = createPayloadHash(data.mobile, data.school, data.plan);
+  const rateCheck = await checkFormRateLimit('school-trials', clientIp, payloadHash);
+  if (!rateCheck.isAllowed) {
+    return NextResponse.json(
+      { ok: false, error: rateCheck.message },
+      {
+        status: rateCheck.status,
+        headers: rateCheck.retryAfterSeconds
+          ? { 'Retry-After': String(rateCheck.retryAfterSeconds) }
+          : undefined,
+      }
+    );
+  }
 
-    const raw = fs.readFileSync(dataFile, "utf-8");
-    const parsed = JSON.parse(raw || "[]");
-    const next = Array.isArray(parsed) ? [...parsed, submission] : [submission];
+  const allowDevFallback = isLocalJsonFallbackAllowed();
+  const submittedAt = new Date().toISOString();
+  let persistedInMongo = false;
+  let recordId =
+    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+      ? crypto.randomUUID()
+      : String(Date.now());
 
-    fs.writeFileSync(dataFile, JSON.stringify(next, null, 2));
-}
-
-export async function POST(req: Request) {
-    const body = (await req.json().catch(() => ({}))) as {
-        name?: string;
-        school?: string;
-        mobile?: string;
-        plan?: string;
-    };
-
-    const name = (body.name || "").toString().trim();
-    const school = (body.school || "").toString().trim();
-    const mobile = (body.mobile || "").toString().trim();
-    const plan = (body.plan || "").toString().trim();
-
-    if (!name || !school || !mobile || !plan) {
-        return NextResponse.json({ error: "Missing fields" }, { status: 400 });
-    }
-
-    const submission: SchoolTrialSubmission = {
-        id:
-            typeof crypto !== "undefined" && "randomUUID" in crypto
-                ? crypto.randomUUID()
-                : String(Date.now()),
-        name,
-        school,
-        mobile,
-        plan,
-        status: "pending",
-        submittedAt: new Date().toISOString(),
-    };
-
-    // Always persist to JSON fallback
-    await persistToJsonFallback(submission);
-
+  if (process.env.MONGODB_URI) {
     try {
-        if (!process.env.MONGODB_URI) {
-            throw new Error("MONGODB_URI missing");
-        }
-        await connectToMongo();
-
-        await SchoolTrialModel.create({
-            name,
-            school,
-            mobile: submission.mobile,
-            plan,
-            status: "pending",
-            submittedAt: new Date(submission.submittedAt),
-        });
-
-        return NextResponse.json({ ok: true, submission });
-    } catch {
-        return NextResponse.json({ ok: true, submission, fallback: true });
+      await connectToMongo();
+      const created = await SchoolTrialModel.create({
+        name: data.name,
+        school: data.school,
+        mobile: data.mobile,
+        plan: data.plan,
+        status: 'pending',
+        submittedAt: new Date(submittedAt),
+      });
+      recordId = String(created._id);
+      persistedInMongo = true;
+    } catch (err) {
+      console.error('[School Trial API] MongoDB persistence failed:', err instanceof Error ? err.message : 'unknown');
     }
+  }
+
+  if (!persistedInMongo && !allowDevFallback) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'Database service unavailable. Please try again later or email official.launchstack@gmail.com.',
+      },
+      { status: 503 }
+    );
+  }
+
+  const submission: SchoolTrialSubmission = {
+    id: recordId,
+    name: data.name,
+    school: data.school,
+    mobile: data.mobile,
+    plan: data.plan,
+    status: 'pending',
+    submittedAt,
+  };
+
+  if (!persistedInMongo && allowDevFallback) {
+    const persistedInJson = appendJsonRecordSafe('school_trials.json', submission);
+    if (!persistedInJson) {
+      return NextResponse.json(
+        { ok: false, error: 'Unable to save SchoolOS demo request locally.' },
+        { status: 503 }
+      );
+    }
+  }
+
+  return NextResponse.json(
+    {
+      ok: true,
+      id: recordId,
+      submission,
+      fallback: !persistedInMongo,
+    },
+    { status: 201 }
+  );
 }
