@@ -40,13 +40,13 @@ const primaryTracks: CapabilityTrack[] = [
   },
   {
     index: "03",
-    tag: "Commercial Creative",
+    tag: "LumeFlow Creative by LaunchStack",
     title: "AI-Assisted UGC Video Advertising",
     description:
-      "Conversion-oriented 9:16 video ads for US e-commerce brands in skincare, beauty, and pet niches—combining AI visual generation with human art direction, pacing, and quality review.",
+      "Operated under LumeFlow Creative by LaunchStack: conversion-oriented 9:16 video ads for US e-commerce brands in skincare, beauty, and pet niches—combining AI visual generation with human art direction and quality review.",
     deliverables: ["5 Video Ads / 3 Hooks ($200 Starter)", "48–72 Hour Delivery Turnaround", "TikTok, Reels & Meta Ready MP4s"],
     href: "/ugc-ads",
-    cta: "Explore UGC Ads Studio",
+    cta: "Explore LumeFlow Creative",
     icon: Video,
   },
 ];

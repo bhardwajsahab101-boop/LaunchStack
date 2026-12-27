@@ -337,7 +337,7 @@ export default function UgcAdsClient() {
         <section className="relative pt-16 pb-16 sm:pt-24 sm:pb-20 atelier-grid">
           <div className="mx-auto max-w-6xl px-6 sm:px-8 text-left">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A24D] mb-4">
-              For US E-Commerce Brands &bull; Skincare &bull; Beauty &bull; Pet Products
+              LumeFlow Creative by LaunchStack &bull; Skincare &bull; Beauty &bull; Pet Brands
             </p>
             <h1
               className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#F5F2EB] leading-[1.06] max-w-4xl mb-6"
@@ -555,7 +555,7 @@ export default function UgcAdsClient() {
                   </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-[#9C968B] leading-relaxed">
-                  No automated card checkout is processed on this site. After brief review, we send an official invoice payable via <strong className="text-[#F5F2EB]">Wise</strong> or <strong className="text-[#F5F2EB]">PayPal</strong>.
+                  No automated card checkout is processed on this site. After brief review, we send an official <strong className="text-[#F5F2EB]">LumeFlow Creative by LaunchStack</strong> invoice payable via <strong className="text-[#F5F2EB]">Wise</strong> or <strong className="text-[#F5F2EB]">PayPal</strong>.
                 </p>
               </div>
             </div>
@@ -576,7 +576,7 @@ export default function UgcAdsClient() {
                 Submit Your UGC Production Brief
               </h2>
               <p className="text-sm text-[#9C968B]">
-                Provide your product details and ad preferences below. We review every brief within 24 hours and send a Wise or PayPal invoice before production starts.
+                Provide your product details and ad preferences below. We review every brief within 24 hours and send your LumeFlow Creative by LaunchStack invoice via Wise or PayPal before production starts.
               </p>
             </div>
 
@@ -807,7 +807,7 @@ export default function UgcAdsClient() {
                   </div>
 
                   <p className="text-xs text-[#9C968B] rounded-xl border border-white/[0.06] bg-[#09090B] p-3.5">
-                    <strong className="text-[#E5C883]">Payment Note:</strong> Submitting this brief does not charge a card. Once we confirm scope, we send an invoice payable via <strong className="text-[#F5F2EB]">Wise</strong> or <strong className="text-[#F5F2EB]">PayPal</strong>.
+                    <strong className="text-[#E5C883]">Payment Note:</strong> Submitting this brief does not charge a card. Once we confirm scope, we send a <strong className="text-[#F5F2EB]">LumeFlow Creative by LaunchStack</strong> invoice payable via <strong className="text-[#F5F2EB]">Wise</strong> or <strong className="text-[#F5F2EB]">PayPal</strong>.
                   </p>
 
                   <button

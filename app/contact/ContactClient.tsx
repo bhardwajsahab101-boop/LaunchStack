@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { useState } from "react";
 import Link from "next/link";
 import {
   Mail,
@@ -106,14 +105,19 @@ function getInitialContactState(
   };
 }
 
-function ContactFormInner() {
-  const searchParams = useSearchParams();
-  const productParam = searchParams.get("product");
-  const serviceParam = searchParams.get("service");
-  const pkgParam = searchParams.get("package");
+interface ContactClientProps {
+  initialProduct?: string | null;
+  initialService?: string | null;
+  initialPackage?: string | null;
+}
 
+function ContactFormInner({
+  initialProduct = null,
+  initialService = null,
+  initialPackage = null,
+}: ContactClientProps) {
   const [formData, setFormData] = useState<FormDataState>(() =>
-    getInitialContactState(productParam, serviceParam, pkgParam)
+    getInitialContactState(initialProduct, initialService, initialPackage)
   );
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -245,12 +249,12 @@ function ContactFormInner() {
         <div className="p-5 rounded-2xl bg-[#111114] border border-[#C9A24D]/30 space-y-2">
           <div className="flex items-center gap-2 text-[#C9A24D] text-xs font-mono uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>UGC Starter Pack ($200)</span>
+            <span>LumeFlow Creative by LaunchStack &bull; UGC Starter ($200)</span>
           </div>
           <p className="text-xs text-[#9C968B] leading-relaxed">
             Need 5 creator-style video ads in 48–72 hours? Use our dedicated{" "}
             <Link href="/ugc-ads#brief-form" className="text-[#E5C883] underline">
-              UGC Ads Production Brief
+              LumeFlow Creative by LaunchStack Brief
             </Link>
             .
           </p>
@@ -408,7 +412,7 @@ function ContactFormInner() {
                   >
                     <option value="DentalOS Clinic Demo">DentalOS — Clinic Management ERP</option>
                     <option value="SchoolOS Campus Demo">SchoolOS — Institutional Admin Node</option>
-                    <option value="UGC Starter Pack ($200)">UGC Ads — Starter Pack ($200 / 5 ads)</option>
+                    <option value="UGC Starter Pack ($200)">LumeFlow Creative by LaunchStack — UGC Starter ($200)</option>
                     <option value="Custom Software Development">Custom Software / MVP Development</option>
                     <option value="Other Partnership Inquiry">General Inquiry / Partnership</option>
                   </select>
@@ -476,16 +480,22 @@ function ContactFormInner() {
   );
 }
 
-export default function ContactClient() {
+export default function ContactClient({
+  initialProduct = null,
+  initialService = null,
+  initialPackage = null,
+}: ContactClientProps) {
   return (
     <div className="bg-[#09090B] text-[#F5F2EB] min-h-screen flex flex-col">
       <Navbar />
 
       <main className="flex-1">
         <section className="relative pt-16 pb-24 lg:pt-24 lg:pb-28 max-w-7xl mx-auto px-6 sm:px-8">
-          <Suspense fallback={<div className="text-center py-20 text-[#9C968B]">Loading inquiry form...</div>}>
-            <ContactFormInner />
-          </Suspense>
+          <ContactFormInner
+            initialProduct={initialProduct}
+            initialService={initialService}
+            initialPackage={initialPackage}
+          />
         </section>
       </main>
 

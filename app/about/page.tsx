@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About LaunchStack',
     description:
-      'Independent software engineering company and AI creative studio behind DentalOS, SchoolOS, and LumeFlow Creative.',
+      'Independent software engineering company and AI creative studio behind DentalOS, SchoolOS, and LumeFlow Creative by LaunchStack.',
     url: 'https://launchstack.in/about',
     type: 'website',
   },

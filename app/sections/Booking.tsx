@@ -1,7 +1,6 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import React, { useState } from "react";
 import Navbar from "../components/navbar/navbar";
 import Footer from "../components/Footer/footer";
 import {
@@ -24,7 +23,7 @@ const projectTypes = [
   "Mobile App Development",
   "DentalOS Enquiry",
   "SchoolOS Enquiry",
-  "UGC Video Ads (US E-Commerce)",
+  "LumeFlow Creative by LaunchStack — UGC Ads",
   "Other Product Concept",
 ];
 
@@ -32,14 +31,13 @@ function getInitialProjectType(projectParam: string | null): string {
   if (projectParam === "school-os") return "SchoolOS Enquiry";
   if (projectParam === "dental-os") return "DentalOS Enquiry";
   if (projectParam === "lumeflow" || projectParam === "creative" || projectParam === "ugc-ads") {
-    return "UGC Video Ads (US E-Commerce)";
+    return "LumeFlow Creative by LaunchStack — UGC Ads";
   }
   return projectTypes[0];
 }
 
-function BookingInner() {
-  const searchParams = useSearchParams();
-  const initialProjectType = getInitialProjectType(searchParams.get("project"));
+function BookingInner({ initialProjectParam }: { initialProjectParam: string | null }) {
+  const initialProjectType = getInitialProjectType(initialProjectParam);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -115,7 +113,7 @@ function BookingInner() {
       <div className="rounded-2xl overflow-hidden border border-[#C9A24D]/25 bg-[#111114] shadow-2xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Trust Column */}
-          <div className="lg:col-span-5 bg-[#0D0D10] p-8 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between text-left">
+          <div className="lg:col-span-5 bg-[#0D0D10] p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-white/10 flex flex-col justify-between text-left">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A24D]/30 bg-[#18181C] px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-[#E5C883] mb-6">
                 <Calendar className="w-3.5 h-3.5 text-[#C9A24D]" />
@@ -165,7 +163,7 @@ function BookingInner() {
           </div>
 
           {/* Right Form Column */}
-          <div className="lg:col-span-7 p-8 sm:p-10 text-left">
+          <div className="lg:col-span-7 p-6 sm:p-10 text-left">
             {submitted ? (
               <div className="h-full flex flex-col justify-center items-center text-center py-10 space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -332,14 +330,12 @@ function BookingInner() {
   );
 }
 
-export default function Booking() {
+export default function Booking({ initialProjectParam = null }: { initialProjectParam?: string | null }) {
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#F5F2EB] flex flex-col">
+    <div className="min-h-screen bg-[#09090B] text-[#F5F2EB] flex flex-col overflow-x-hidden">
       <Navbar />
-      <main className="flex-1 flex items-center py-16 sm:py-24 atelier-grid">
-        <Suspense fallback={<div className="mx-auto text-[#9C968B] text-sm">Loading booking form...</div>}>
-          <BookingInner />
-        </Suspense>
+      <main className="flex-1 flex items-center py-12 sm:py-24 atelier-grid">
+        <BookingInner initialProjectParam={initialProjectParam} />
       </main>
       <Footer />
     </div>

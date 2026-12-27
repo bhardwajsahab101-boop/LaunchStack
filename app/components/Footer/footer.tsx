@@ -74,7 +74,7 @@ export default function Footer() {
           {/* Creative & UGC Ads Column */}
           <div className="lg:col-span-2">
             <h3 className="text-[11px] font-mono text-[#C9A24D] uppercase tracking-widest mb-4">
-              UGC &amp; Creative
+              LumeFlow Creative
             </h3>
             <ul className="space-y-3 text-sm">
               <li>
@@ -89,7 +89,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/creative-services" className="text-[#9C968B] hover:text-[#F5F2EB] transition-colors">
-                  LumeFlow Studio
+                  LumeFlow Overview
                 </Link>
               </li>
               <li>

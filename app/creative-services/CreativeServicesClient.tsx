@@ -281,14 +281,14 @@ export default function CreativeServicesClient() {
       <main className="flex-1">
         <section className="relative pt-16 pb-16 sm:pt-24 sm:pb-20 max-w-6xl mx-auto px-6 sm:px-8 text-left atelier-grid">
           <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#C9A24D] mb-4">
-            LumeFlow Creative &bull; LaunchStack Creative Division
+            LumeFlow Creative by LaunchStack &bull; Creative Division
           </p>
 
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#F5F2EB] mb-6 leading-[1.08] max-w-4xl"
             style={{ fontFamily: "var(--font-display), Georgia, serif" }}
           >
-            LumeFlow Creative: AI-Assisted Video Ads with Human Art Direction
+            LumeFlow Creative by LaunchStack: Human-Directed AI Video Ads
           </h1>
 
           <p className="text-base sm:text-lg text-[#9C968B] max-w-2xl mb-9 leading-relaxed">

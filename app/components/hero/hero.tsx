@@ -91,7 +91,7 @@ export default function Hero() {
                   <Video className="w-3.5 h-3.5 text-[#C9A24D]" />
                   <span>UGC Ads</span>
                 </div>
-                <p className="text-[11px] text-[#9C968B] mt-1">US E-Commerce Video</p>
+                <p className="text-[11px] text-[#9C968B] mt-1">LumeFlow Creative by LaunchStack</p>
               </Link>
             </div>
           </motion.div>

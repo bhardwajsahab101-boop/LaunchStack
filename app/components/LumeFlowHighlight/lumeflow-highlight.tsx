@@ -31,7 +31,7 @@ export default function LumeFlowHighlight() {
             {/* Commercial Copy Column */}
             <div className="lg:col-span-6 space-y-6">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#C9A24D]">
-                Commercial Creative Division &bull; LumeFlow Creative
+                Creative Division &bull; LumeFlow Creative by LaunchStack
               </p>
 
               <h2
@@ -42,7 +42,7 @@ export default function LumeFlowHighlight() {
               </h2>
 
               <p className="text-sm sm:text-base text-[#9C968B] leading-relaxed">
-                Alongside software engineering, LaunchStack operates a dedicated UGC-style creative advertising practice. We combine generative video workflows with human creative direction and quality review—built for skincare, beauty, and pet brands testing high-velocity paid social hooks.
+                Alongside software engineering, LaunchStack operates <strong className="text-[#F5F2EB] font-medium">LumeFlow Creative by LaunchStack</strong>—our dedicated UGC-style creative advertising practice for skincare, beauty, and pet brands testing high-velocity paid social hooks.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-3 pt-1">
@@ -71,7 +71,7 @@ export default function LumeFlowHighlight() {
                   href="/creative-services"
                   className="btn-outline-gold px-5 py-3.5 rounded-xl text-xs sm:text-sm"
                 >
-                  View LumeFlow Studio
+                  About LumeFlow Creative
                 </Link>
               </div>
             </div>

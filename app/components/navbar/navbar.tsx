@@ -44,7 +44,7 @@ const navLinks: NavLink[] = [
     badge: "US DTC",
   },
   {
-    label: "Creative Studio",
+    label: "LumeFlow Creative",
     href: "/creative-services",
   },
   { label: "About", href: "/about" },

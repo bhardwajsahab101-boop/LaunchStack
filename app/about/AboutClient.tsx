@@ -90,11 +90,11 @@ export default function AboutClient() {
               <div>
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#18181C] text-[#E5C883] text-xs font-mono border border-[#C9A24D]/30 mb-6">
                   <Video className="w-3.5 h-3.5 text-[#C9A24D]" />
-                  <span>UGC Ads &amp; LumeFlow Creative</span>
+                  <span>LumeFlow Creative by LaunchStack</span>
                 </div>
                 <h2 className="text-2xl font-semibold text-[#F5F2EB] mb-4">AI Creative Advertising</h2>
                 <p className="text-sm text-[#9C968B] leading-relaxed mb-6">
-                  Through our commercial UGC practice and <strong>LumeFlow Creative</strong> studio, we produce AI-assisted, creator-style 9:16 video ads for US e-commerce brands in skincare, beauty, and pet products.
+                  Through <strong>LumeFlow Creative by LaunchStack</strong>, we produce AI-assisted, creator-style 9:16 video ads for US e-commerce brands in skincare, beauty, and pet products.
                 </p>
 
                 <div className="space-y-3 mb-8">
@@ -126,7 +126,7 @@ export default function AboutClient() {
                   href="/creative-services"
                   className="text-xs text-[#9C968B] font-medium hover:text-[#F5F2EB]"
                 >
-                  LumeFlow Studio &rarr;
+                  LumeFlow Creative &rarr;
                 </Link>
               </div>
             </div>

@@ -56,18 +56,19 @@ export async function sendDailyDigestNotification(
   }
 
   const recipient = getNotificationRecipient();
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'LumeFlow Studio <onboarding@resend.dev>';
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL || 'LumeFlow Creative by LaunchStack <onboarding@resend.dev>';
   const dateFormatted = new Date().toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
   });
 
-  const subject = `[Daily Digest] ${leads.length} New Studio Inquir${leads.length === 1 ? 'y' : 'ies'} — ${dateFormatted}`;
+  const subject = `[Daily Digest] ${leads.length} New LumeFlow Creative by LaunchStack Inquir${leads.length === 1 ? 'y' : 'ies'} — ${dateFormatted}`;
 
   // Plain-text fallback version
   const textContent = [
-    `LUMEFLOW CREATIVE STUDIO — DAILY INQUIRY DIGEST`,
+    `LUMEFLOW CREATIVE BY LAUNCHSTACK — DAILY INQUIRY DIGEST`,
     `============================================================`,
     `Total New Inquiries: ${leads.length}`,
     `Generated At:        ${new Date().toUTCString()}`,
@@ -93,7 +94,7 @@ export async function sendDailyDigestNotification(
     `https://supabase.com/dashboard/project/gwyrtiaeyexlriuwwoyu/editor`,
   ].join('\n');
 
-  // Rich HTML template matching LumeFlow Creative design tokens
+  // Rich HTML template matching LumeFlow Creative by LaunchStack design tokens
   const htmlContent = `
     <!DOCTYPE html>
     <html>
@@ -159,7 +160,7 @@ export async function sendDailyDigestNotification(
               </div>
 
               <div style="margin-top: 12px; font-size: 11px; color: #64748b;">
-                Lead ID: <code>${lead.id}</code> &bull; <a href="mailto:${lead.email}?subject=Re:%20${encodeURIComponent(lead.company)}%20Video%20Ad%20Inquiry%20-%20LumeFlow%20Creative" style="color: #cbd5e1; text-decoration: underline;">Reply directly to ${lead.name}</a>
+                Lead ID: <code>${lead.id}</code> &bull; <a href="mailto:${lead.email}?subject=Re:%20${encodeURIComponent(lead.company)}%20Video%20Ad%20Inquiry%20-%20LumeFlow%20Creative%20by%20LaunchStack" style="color: #cbd5e1; text-decoration: underline;">Reply directly to ${lead.name}</a>
               </div>
             </div>
           `).join('')}
@@ -168,7 +169,7 @@ export async function sendDailyDigestNotification(
         <!-- Footer -->
         <div style="background: #090a0c; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 20px 28px; text-align: center; font-size: 12px; color: #64748b;">
           <p style="margin: 0 0 6px 0;">This scheduled digest was sent to <strong>${recipient}</strong> to conserve your Resend API quota.</p>
-          <p style="margin: 0;">LumeFlow Creative &bull; Next.js 16 + Supabase Backend</p>
+          <p style="margin: 0;">LumeFlow Creative by LaunchStack &bull; <a href="https://launchstack.in/ugc-ads" style="color: #9aa4b2;">launchstack.in/ugc-ads</a></p>
         </div>
 
       </div>
@@ -220,7 +221,8 @@ export async function sendLeadNotification(
   }
 
   const recipient = getNotificationRecipient();
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'LumeFlow Studio <onboarding@resend.dev>';
+  const fromEmail =
+    process.env.RESEND_FROM_EMAIL || 'LumeFlow Creative by LaunchStack <onboarding@resend.dev>';
 
   try {
     const resend = new Resend(apiKey);

@@ -17,6 +17,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
-  return <ContactClient />;
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ product?: string; service?: string; package?: string }>;
+}) {
+  const resolved = await searchParams;
+  return (
+    <ContactClient
+      initialProduct={resolved.product ?? null}
+      initialService={resolved.service ?? null}
+      initialPackage={resolved.package ?? null}
+    />
+  );
 }

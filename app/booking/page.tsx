@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BookingPage() {
-  return <Booking />;
+export default async function BookingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ project?: string }>;
+}) {
+  const resolved = await searchParams;
+  return <Booking initialProjectParam={resolved.project ?? null} />;
 }
